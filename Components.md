@@ -51,11 +51,17 @@ The other is FrequencyBasedSampler. As its name suggests, it samples words accor
 
 All sampler classes are defined in lafhterlearn.word_samplers module.
 
-To configure the sampler class, use the option named "word_sampler" and point to the fully-qualified path to the sampler class in the lafhterlearn toolkit. Additionally, you need to set the option named "sampler_data_file" to the path to data file that the sampler needs to operate. Finally, you can pass optional key-word arguments to a chosen sampler class using the option named "sampler_kwargs". Its value should a be a key-value mapping.
+To configure the sampler class, use the option named "word_sampler" which sets fully-qualified path to the sampler class in the lafhterlearn toolkit. Additionally, you need to set the option named "sampler_data_file" specifying the path to a data file that the sampler needs to operate. Finally, you can pass optional key-word arguments to a chosen sampler class using the option named "sampler_kwargs". Its value should a be a key-value mapping.
 
-UniformSampler sampler expects "sampler_data_file" value to be a path to a plain text file listing words, one word per line.
+Each sampler expects its data file to be in a specific format.
+UniformSampler sampler expects plain text file listing words, one word per line.
+FrequencyBasedSampler sampler expects a CSV file in which each line contains word and its probability separate by a comma.
 
-FrequencyBasedSampler sampler expects "sampler_data_file" value to be a path to a CSV file in which each line contains 2 values separate by a comma: word and its probability. The class has only one key-word argument called "sampling_batch_size". For efficiency purposes, the sampler generates a bunch of random values in a single bulk operation and puts them in a buffer. In consecutive calls, it retrieves them from the buffer until it becomes empty. The parameter defines how many values will be generated in one bulk operation.
+Likewise each sampler has a different set of optional key-word arguments.
+
+UniformSampler has no optional arguments.
+
+FrequencyBasedSampler class has only one key-word argument called "sampling_batch_size". For efficiency purposes, the sampler generates a bunch of random values in a single bulk operation and puts them in a buffer. In consecutive calls, it retrieves them from the buffer until it becomes empty. The parameter defines how many values will be generated in one bulk operation.
 
 These are the default options configuring the sampler:
 ```
