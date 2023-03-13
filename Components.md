@@ -5,7 +5,7 @@ Encoder consists of convolutional feature extractor with VGG-19-BN architecture.
 
 Feature extractor takes an input image and produces a number of feature maps. Column-wise concatenation turns those feature maps into a sequence of feature vectors, one per column. Finally, GRU layers encode those vectors to produce embeddings consumable by decoder network.
 
-Attention network implements a local attention with attention smoothing and is used to compute a mask. The mask is used to compute the weighted sum over sequence of embeddings.
+Attention network implements a local attention with attention smoothing and is used to compute a mask. The mask is used to compute a context vector as weighted sum over sequence of embeddings.
 
 Decoder consists of a single one-directional GRU layer and linear layer. On each step, decoder computes a mask and context vector from embeddings, processes the context vector with another GRU layer. Finally, the output goes to the linear layer to compute unnormalised probabilities over a set of characters. Decoder stops after a fixed number of stops or as soon as a special "end-of-sequence" token is encountered.
 
