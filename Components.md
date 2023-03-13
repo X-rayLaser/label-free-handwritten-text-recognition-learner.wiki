@@ -42,28 +42,47 @@ data_generator_options:
 
 # Text samplers
 
-Samplers are callable objects that randomly produce a string of text on each call. Synthetic image generator uses sampler to sample a text used to generate an image. There are two different sampler classes.
-
-The first and simplest one is UniformSampler. With this sampler, words are taken from a uniform distribution over all dictionary words so 
-that every word will appear with equal probability.
-
-The other is FrequencyBasedSampler. As its name suggests, it samples words according to their probabilities/frequencies. Words with higher probability will appear more frequently.
+Samplers are callable objects that randomly produce a string of text on each call. Synthetic image generator uses sampler to sample a text used to generate an image. There are 3 different sampler classes:
+- UniformSampler
+- FrequencyBasedSampler
+- NgramBasedSampler
 
 All sampler classes are defined in lafhterlearn.word_samplers module.
 
 To configure the sampler class, use the option named "word_sampler" which sets fully-qualified path to the sampler class in the lafhterlearn toolkit. Additionally, you need to set the option named "sampler_data_file" specifying the path to a data file that the sampler needs to operate. Finally, you can pass optional key-word arguments to a chosen sampler class using the option named "sampler_kwargs". Its value should a be a key-value mapping.
 
-Each sampler expects its data file to be in a specific format.
-UniformSampler sampler expects plain text file listing words, one word per line.
-FrequencyBasedSampler sampler expects a CSV file in which each line contains word and its probability separate by a comma.
+Each sampler expects its data file to be in a specific format. It also may take different set of optional key-word arguments.
 
-Likewise each sampler has a different set of optional key-word arguments.
+These are the default options configuring the sampler:
+```
+word_sampler: lafhterlearn.word_samplers.FrequencyBasedSampler
+sampler_data_file: word_distribution.csv
+```
+
+## UniformSampler
+
+With this sampler, words are taken from a uniform distribution over all dictionary words so 
+that every word will appear with equal probability.
+
+It requires plain text file listing words, one word per line.
+
+Configuration example:
+```
+word_sampler: lafhterlearn.word_samplers.UniformSampler
+sampler_data_file: words.txt
+```
 
 UniformSampler has no optional arguments.
 
+## FrequencyBasedSampler
+
+As its name suggests, it samples words according to their probabilities/frequencies. Words with higher probability will appear more frequently.
+
+The sampler requires a CSV file in which each line contains a word and its probability separated by a comma.
+
 FrequencyBasedSampler class has only one key-word argument called "sampling_batch_size". For efficiency purposes, the sampler generates a bunch of random values in a single bulk operation and puts them in a buffer. In consecutive calls, it retrieves them from the buffer until it becomes empty. The parameter defines how many values will be generated in one bulk operation.
 
-These are the default options configuring the sampler:
+Configuration example:
 ```
 word_sampler: lafhterlearn.word_samplers.FrequencyBasedSampler
 sampler_data_file: word_distribution.csv
