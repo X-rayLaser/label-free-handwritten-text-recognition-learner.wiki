@@ -88,10 +88,24 @@ Configuration example:
 ```
 word_sampler: lafhterlearn.word_samplers.FrequencyBasedSampler
 sampler_data_file: word_distribution.csv
+sampler_kwargs:
+  sampling_batch_size: 1024
 ```
 
 #### NgramBasedSampler
 
 This sampler generates text strings consisting of specified number of words or punctuation marks. It does so by using a n-gram language model trained on large text corpus. You should use this sampler if you wish to train a neural network to recognize entire handwritten lines rather than individual words.
 
+The sampler requires an n-gram model file in HD5 format containing word probability distributions conditioned on prefixes/contexts. In order to build n-gram model, you can use a command "learn_ngrams". For example, the following command will create a trigram model from text corpora in the "corpora" folder and save it as "ngram_model.h5":
+```
+lafhterlearn learn_ngrams ngram_model.h5 corpora --n 3
+```
 
+NgramBasedSampler takes one optional key-word argument: num_words. It specifies the number of words/tokens each generated string will have.
+Configuration example:
+```
+word_sampler: lafhterlearn.word_samplers.NgramBasedSampler
+sampler_data_file: ngram_model.h5
+sampler_kwargs:
+  num_words: 10
+```
