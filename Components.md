@@ -26,3 +26,16 @@ Input size of the first encoder GRU layer is determined from height of images. T
 
 
 # Synthetic Image Generator
+
+It is an iterable object that creates synthetic handwriting images on the fly. It does so by randomly picking a text and drawing it using a randomly picked font. Font size as well as other properties are sampled uniformly from a specified range of values.
+
+Here is default configuration of image generator:
+```
+data_generator_options:
+  bg_range: [ 200, 255 ] # background intensities
+  color_range: [ 0, 50 ] # foreground (writing color) intensities
+  stroke_fill_range: [ 0, 50 ] # intensities for stroke fill color
+  font_size_range: [ 50, 100 ] # font sizes in pixels
+  rotation_range: [ 0, 0 ] # rotation angles measured in degrees
+  spaces_range: [ 0, 2 ] # the number of narrow spaces between word letters
+```
