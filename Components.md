@@ -42,10 +42,7 @@ data_generator_options:
 
 # Text samplers
 
-Samplers are callable objects that randomly produce a string of text on each call. Synthetic image generator uses sampler to sample a text used to generate an image. There are 3 different sampler classes:
-- UniformSampler
-- FrequencyBasedSampler
-- NgramBasedSampler
+Samplers are callable objects that randomly produce a string of text on each call. Synthetic image generator uses sampler to sample a text used to generate an image.
 
 All sampler classes are defined in lafhterlearn.word_samplers module.
 
@@ -59,7 +56,7 @@ word_sampler: lafhterlearn.word_samplers.FrequencyBasedSampler
 sampler_data_file: word_distribution.csv
 ```
 
-## UniformSampler
+#### UniformSampler
 
 With this sampler, words are taken from a uniform distribution over all dictionary words so 
 that every word will appear with equal probability.
@@ -74,11 +71,16 @@ sampler_data_file: words.txt
 
 UniformSampler has no optional arguments.
 
-## FrequencyBasedSampler
+#### FrequencyBasedSampler
 
 As its name suggests, it samples words according to their probabilities/frequencies. Words with higher probability will appear more frequently.
 
 The sampler requires a CSV file in which each line contains a word and its probability separated by a comma.
+
+Toolkit has a command "word_distr" that automatically builds a word distribution from text corpora. The command expects a path to a directory containing plain text files. For instance, if you have a folder "corpora" in a current working directory, you can run the command to build a probability distribution over words and save it in the file "word_distribution.csv":
+```
+lafhterlearn word_distr word_distribution.csv --corpora-dir corpora --with-freq
+```
 
 FrequencyBasedSampler class has only one key-word argument called "sampling_batch_size". For efficiency purposes, the sampler generates a bunch of random values in a single bulk operation and puts them in a buffer. In consecutive calls, it retrieves them from the buffer until it becomes empty. The parameter defines how many values will be generated in one bulk operation.
 
@@ -87,3 +89,9 @@ Configuration example:
 word_sampler: lafhterlearn.word_samplers.FrequencyBasedSampler
 sampler_data_file: word_distribution.csv
 ```
+
+#### NgramBasedSampler
+
+This sampler generates text strings consisting of specified number of words or punctuation marks. It does so by using a n-gram language model trained on large text corpus. You should use this sampler if you wish to train a neural network to recognize entire handwritten lines rather than individual words.
+
+
