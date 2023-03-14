@@ -1,4 +1,4 @@
-# The model
+## The model
 
 At the core of the toolkit lies a deep neural net. It consists of encoder and decoder networks with hybrid attention.
 Encoder consists of convolutional feature extractor with VGG-19-BN architecture. It is followed by 2 bi-directional Gated Recurrent Unit (GRU) layers for sequence modeling.
@@ -25,7 +25,7 @@ decoder_params:
 Input size of the first encoder GRU layer is determined from height of images. The output size of decoder linear layer is determined from the size of character set (that is # of unique characters recognizable by the model).
 
 
-# Synthetic Image Generator
+## Synthetic Image Generator
 
 It is an iterable object that creates synthetic handwriting images on the fly. It does so by randomly picking a text and drawing it using a randomly picked font. Font size as well as other properties are sampled uniformly from a specified range of values.
 
@@ -40,7 +40,7 @@ data_generator_options:
   spaces_range: [ 0, 2 ] # the number of narrow spaces between word letters
 ```
 
-# Text samplers
+## Text samplers
 
 Samplers are callable objects that randomly produce a string of text on each call. Synthetic image generator uses sampler to sample a text used to generate an image.
 
@@ -110,7 +110,7 @@ sampler_kwargs:
   num_words: 10
 ```
 
-# Tokenizer
+## Tokenizer
 
 Tokenizer is a class that implements two basic operations: encoding a character by converting it to integer, decoding integer back into a character. Internally, the tokenizer uses a character set to perform these operations. It has a few special tokens such as start of text token, end of text token, unknown character token.
 
@@ -120,7 +120,7 @@ charset:
   abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
 ```
 
-# Data augmentation
+## Data augmentation
 
 This component encapsulates augmentation using different transformations on images such as rotation, blurring, gaussian noise and others. The augmentation happens only during the pre-training phase by default. However, it can also be applied during fine-tuning phase.
 Here is the default configuration
@@ -136,7 +136,7 @@ weak_augment_options:
   should_fit_height: False           # when set, after rotation images will be resized to target_height whilst keeping the aspect ratio
 ```
 
-# Loss Function
+## Loss Function
 
 The toolkit uses a masked cross entropy loss with label smoothing. It is computed by first calculating element-wise cross entropy for every step of target and prediction sequences. Then, a boolean mask is applied to filter out values corresponding to padded regions of sequences. The final score is achieved by reducing those remaining entropy values by taking their sum or by averaging.
 
@@ -151,3 +151,19 @@ loss_conf:
     class: lafhterlearn.loss_functions.LossTargetTransform                     # fully-qualified path to the transform class
     kwargs: { charset: abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ }  # charset passed to transform function as key-word argument
 ```
+
+## Optimizers
+
+Encoder and decoder nets can be set up to use different optimizers. Each optimizer is some optimizer class in PyTorch.
+
+These are the default optimizer configs:
+```
+optimizer_conf: &optimizer_conf
+  class: torch.optim.Adam
+  kwargs: { lr: 0.0001 }
+
+encoder_optimizer: *optimizer_conf
+decoder_optimizer: *optimizer_conf
+```
+
+## Metrics
