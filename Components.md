@@ -109,3 +109,29 @@ sampler_data_file: ngram_model.h5
 sampler_kwargs:
   num_words: 10
 ```
+
+#### Tokenizer
+
+Tokenizer is a class that implements two basic operations: encoding a character by converting it to integer, decoding integer back into a character. Internally, the tokenizer uses a character set to perform these operations. It has a few special tokens such as start of text token, end of text token, unknown character token.
+
+You can define the charset with "charset" option. By default, the following charset is used:
+```
+charset:
+  abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+```
+
+#### Data augmentation
+
+This component encapsulates augmentation using different transformations on images such as rotation, blurring, gaussian noise and others. The augmentation happens only during the pre-training phase by default. However, it can also be applied during fine-tuning phase.
+Here is the default configuration
+```
+weak_augment_options:
+  p_augment: 0.4                     # probability of applying any augmentation to an image
+  target_height: 64                  # target height of an image after augmentation (e. g. rotation might make image taller)
+  fill: 255                          # background color intensity to fill padded region of image
+  rotation_degrees_range: [ -5, 5 ]  # uniform distribution of rotation angle defined on the range from -5 to 5 degrees
+  blur_size: 3                       # Gaussian blur radius in pixels
+  blur_sigma: [ 1, 1 ]               # Gaussian blur standard deviation
+  noise_sigma: 10                    # Gaussian noise magnitude (standard deviation)
+  should_fit_height: False           # when set, after rotation images will be resized to target_height whilst keeping the aspect ratio
+```
