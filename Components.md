@@ -135,3 +135,19 @@ weak_augment_options:
   noise_sigma: 10                    # Gaussian noise magnitude (standard deviation)
   should_fit_height: False           # when set, after rotation images will be resized to target_height whilst keeping the aspect ratio
 ```
+
+#### Loss Function
+
+The toolkit uses a masked cross entropy loss with label smoothing. It is computed by first calculating element-wise cross entropy for every step of target and prediction sequences. Then, a boolean mask is applied to filter out values corresponding to padded regions of sequences. The final score is achieved by reducing those remaining entropy values by taking their sum or by averaging.
+
+Internally, the loss function prepares its inputs by using LossTargetTransform class. That class instance converts all transcripts into token sequences, pads them and creates a mask which is which stores the original (unpadded) length of each token sequence.
+
+The default configuration for the loss function looks as follows:
+```
+loss_conf:
+  class: lafhterlearn.loss_functions.MaskedCrossEntropy                      # fully-qualified path to the loss function class
+  kwargs: { reduction: sum, label_smoothing: 0.6 }                           # reduction operation and label smoothing passed as key-word args
+  transform:                                                                 # configures transform function on loss inputs
+    class: lafhterlearn.loss_functions.LossTargetTransform                     # fully-qualified path to the transform class
+    kwargs: { charset: abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ }  # charset passed to transform function as key-word argument
+```
