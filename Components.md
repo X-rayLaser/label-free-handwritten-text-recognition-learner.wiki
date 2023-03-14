@@ -110,7 +110,7 @@ sampler_kwargs:
   num_words: 10
 ```
 
-#### Tokenizer
+# Tokenizer
 
 Tokenizer is a class that implements two basic operations: encoding a character by converting it to integer, decoding integer back into a character. Internally, the tokenizer uses a character set to perform these operations. It has a few special tokens such as start of text token, end of text token, unknown character token.
 
@@ -120,7 +120,7 @@ charset:
   abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
 ```
 
-#### Data augmentation
+# Data augmentation
 
 This component encapsulates augmentation using different transformations on images such as rotation, blurring, gaussian noise and others. The augmentation happens only during the pre-training phase by default. However, it can also be applied during fine-tuning phase.
 Here is the default configuration
@@ -136,7 +136,7 @@ weak_augment_options:
   should_fit_height: False           # when set, after rotation images will be resized to target_height whilst keeping the aspect ratio
 ```
 
-#### Loss Function
+# Loss Function
 
 The toolkit uses a masked cross entropy loss with label smoothing. It is computed by first calculating element-wise cross entropy for every step of target and prediction sequences. Then, a boolean mask is applied to filter out values corresponding to padded regions of sequences. The final score is achieved by reducing those remaining entropy values by taking their sum or by averaging.
 
