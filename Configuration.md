@@ -167,3 +167,54 @@ decoder_optimizer: *optimizer_conf
 ```
 
 ## Metrics
+
+To evaluate accuracy of the model, 2 metrics are used: Character Error Rate (CER) and Word Error Rate (WER). Both of them are implemented using torchmetrics package. Metrics are computed on 3 different sets of data: training, validation and test.
+
+Training data consists of generated on the fly synthetic data containing random (image, transcript) pairs. Training data varies between epochs.
+
+Validation data also consists of synthetic data. However, validation all examples are generated just once at the beginning of command launch. Thus, validation examples remain unchanged between epochs.
+
+Test data represents real handwriting dataset consisting of real images handwriting images and transcripts. By default, it should be stored in tuning_data/labeled directory. However, test data is not necessary. If test data is not present in expected path, no validation on test data will be done.
+
+You can specify which metrics to run on each part data split as well as their displayed names.
+Here is the default configuration that sets up metrics to be evaluated on training, validation and test data:
+```
+training_metrics:
+  loss: *loss_conf # masked cross entropy
+  CER: *cer_conf   # Character Error Rate (CER)
+  #WER: *wer_conf  # Word Error Rate (WER)
+
+validation_metrics:
+  val loss: *loss_conf
+  val CER: *cer_conf
+  #val WER: *wer_conf
+
+test_metrics:
+    test loss: *loss_conf
+    test CER: *cer_conf
+    #test WER: *wer_conf
+```
+
+Special syntax using text prefixed with star (*) links previously defined metrics (in this case for loss, CER and WER). Here is their definitions:
+```
+loss_conf: &loss_conf
+  class: lafhterlearn.loss_functions.MaskedCrossEntropy
+  kwargs: { reduction: sum, label_smoothing: 0.6 }
+  transform:
+    class: lafhterlearn.loss_functions.LossTargetTransform
+    kwargs: { charset: *charset }
+
+# Define Character Error Rate (CER) metric
+cer_conf: &cer_conf
+  class: torchmetrics.CharErrorRate
+  transform:
+    class: lafhterlearn.decoding.DecodeBatchTransform
+    kwargs: { charset: *charset }
+
+# Define Word Error Rate (CER) metric
+wer_conf: &wer_conf
+  class: torchmetrics.WordErrorRate
+  transform:
+    class: lafhterlearn.decoding.DecodeBatchTransform
+    kwargs: { charset: *charset }
+```
