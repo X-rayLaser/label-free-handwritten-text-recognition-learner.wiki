@@ -221,12 +221,14 @@ DecodeBatchTransform is a callable that converts tensor of predictions into a li
 
 ## Additional settings
 
-### Image size
+### Image height
 
 Set target height of all images using "image_height" setting. Depending on another parameter, all images be resized to that height whilst keeping their aspect ratio, or padded to that height. This setting is required. The default value is this:
 ```
 image_height: 64
 ```
+
+### Maximum width
 
 Set maximum width of all images using "max_image_width" setting. This defines how images will be padded horizontally in order to form a batch. 
 When set, images will be right padded using white background to be of max_image_width width.
@@ -237,6 +239,8 @@ Default value of the setting:
 max_image_width: null
 ```
 
+### Image resizing
+
 Specify which strategy to use to get all images in the batch to have the same height. "resize_images" is the right setting for that. When it is set to True, every image will be resized to the right height whilst keeping their aspect ratio. When it is set to False, there are 2 cases:
 - if an image is taller than specified target height, it will be resized to the height (again, whilst preserving the aspect ratio of the image)
 - otherwise, the image will be padded from the bottom using white background
@@ -246,4 +250,12 @@ Default value of the setting:
 resize_images: False
 ```
 
+### Device
 
+You can specify which device to use to run training, evaluation and inference commands. The same device will be used for all commands.
+To do that, use "device" setting. It's value must be a valid string passed to torch.device with 1 exception. Additional value "auto" instructs the toolkit to automatically choose GPU (cuda) device when it is available. Otherwise, it will choose CPU device.
+
+Default value of the setting:
+```
+device: auto
+``` 
