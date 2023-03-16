@@ -194,8 +194,7 @@ test_metrics:
     test CER: *cer_conf
     #test WER: *wer_conf
 ```
-
-Special syntax using text prefixed with star (*) links previously defined metrics (in this case for loss, CER and WER). Here is their definitions:
+By default, WER metrics will not be computed. You can uncomment corresponding lines if you wish to include them. Special syntax using text prefixed with star (*) links previously defined metrics (in this case for loss, CER and WER). Here is their definitions:
 ```
 loss_conf: &loss_conf
   class: lafhterlearn.loss_functions.MaskedCrossEntropy
@@ -218,3 +217,4 @@ wer_conf: &wer_conf
     class: lafhterlearn.decoding.DecodeBatchTransform
     kwargs: { charset: *charset }
 ```
+DecodeBatchTransform is a callable that converts tensor of predictions into a list of transcripts. The toolkit uses this callable to prepare predictions tensor before sending it to metrics function.
