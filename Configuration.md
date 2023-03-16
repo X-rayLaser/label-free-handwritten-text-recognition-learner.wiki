@@ -194,7 +194,7 @@ test_metrics:
     test CER: *cer_conf
     #test WER: *wer_conf
 ```
-By default, WER metrics will not be computed. You can uncomment corresponding lines if you wish to include them. Special syntax using text prefixed with star (*) links previously defined metrics (in this case for loss, CER and WER). Here is their definitions:
+By default, WER metrics will not be computed. You can uncomment corresponding lines if you wish to include them. You can also rename metrics. Special syntax using text prefixed with star (*) links previously defined metrics (in this case for loss, CER and WER). Here is their definitions:
 ```
 loss_conf: &loss_conf
   class: lafhterlearn.loss_functions.MaskedCrossEntropy
