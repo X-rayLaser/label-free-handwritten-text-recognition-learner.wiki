@@ -218,3 +218,32 @@ wer_conf: &wer_conf
     kwargs: { charset: *charset }
 ```
 DecodeBatchTransform is a callable that converts tensor of predictions into a list of transcripts. The toolkit uses this callable to prepare predictions tensor before sending it to metrics function.
+
+## Additional settings
+
+### Image size
+
+Set target height of all images using "image_height" setting. Depending on another parameter, all images be resized to that height whilst keeping their aspect ratio, or padded to that height. This setting is required. The default value is this:
+```
+image_height: 64
+```
+
+Set maximum width of all images using "max_image_width" setting. This defines how images will be padded horizontally in order to form a batch. 
+When set, images will be right padded using white background to be of max_image_width width.
+Otherwise, (if it's value is set to null), all images within a given batch will be right-padded to have the width of the image with the largest width in that batch.
+
+Default value of the setting:
+```
+max_image_width: null
+```
+
+Specify which strategy to use to get all images in the batch to have the same height. "resize_images" is the right setting for that. When it is set to True, every image will be resized to the right height whilst keeping their aspect ratio. When it is set to False, there are 2 cases:
+- if an image is taller than specified target height, it will be resized to the height (again, whilst preserving the aspect ratio of the image)
+- otherwise, the image will be padded from the bottom using white background
+
+Default value of the setting:
+```
+resize_images: False
+```
+
+
