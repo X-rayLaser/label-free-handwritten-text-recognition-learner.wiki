@@ -331,10 +331,35 @@ evaluation_steps:
 
 That means, by default, to compute metrics, the toolkit will only use 10 % of training examples, all validation examples and half of all test examples (with real images).
 
-### Epochs
+### Number of epochs for pretraining phase
 "epochs" setting defines the number of epochs for the first phase (training the model on synthetic images)
 
 Default value of the setting:
 ```
 epochs: 50
+```
+
+### Number of epochs for self-training
+
+"tuning_epochs" setting defines the number of epochs for the second phase (synthetic-to-real adaptation)
+
+Default value of the setting:
+```
+tuning_epochs: 50
+```
+
+### Real images location
+
+Setting "tuning_data_dir" defines the path to the real image directory. The directory must contain at least one sub directory named "unlabeled" containing real handwriting images.
+
+Default value of the setting:
+```
+tuning_data_dir: tuning_data
+```
+
+### Confidence threshold
+
+Setting "confidence_threshold" defines a confidence threshold used in the second phase when the model is trained on images it labels by itself. It's value must be between 0 and 0.6
+```
+confidence_threshold: 0.4
 ```
