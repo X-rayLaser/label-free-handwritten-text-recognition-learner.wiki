@@ -259,3 +259,29 @@ Default value of the setting:
 ```
 device: auto
 ``` 
+
+### Fonts directory
+
+By default, the toolkit looks for fonts (relative to the current working directory) in "fonts" folder. If you store fonts in a different location, you can specify it by setting "fonts_dir" setting.
+
+Default value of the setting:
+```
+fonts_dir: fonts
+```
+
+### Training set size
+
+Setting "training_set_size" defines the number of synthetic examples to generate (and train the network on) per epoch. It is important to remember that examples shown in previous epoch will not be reused in a consecutive ones. Each epoch will work with different synthetic training examples generated on the fly. In fact, the model will not see any image more than once. Thus, epochs are used here only for convenience to help track model performance and save checkpoints.
+
+Default value of the setting:
+```
+training_set_size: 50000
+```
+
+### validation_set_size
+
+Setting "validation_set_size" defines the number of synthetic examples to use to compute metrics. Validation examples generated for previous epoch will be reused in consecutive ones.
+Default value of the setting:
+```
+validation_set_size: 2500
+```
