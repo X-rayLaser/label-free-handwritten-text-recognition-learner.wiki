@@ -306,3 +306,35 @@ Default value of the setting:
 batch_size: 32
 ```
 
+### Session location
+
+Session is the directory containing all the information about the training session such as model architecture parameters, checkpoints, training configuration, history, etc.
+By default, session will be created and saved in "session" directory (relative to the current working directory when executing make_session command). You can change the session location with "session_dir" setting.
+
+Default value of the setting:
+```
+session_dir: session
+```
+
+### Number of evaluation steps
+
+You can specify number of steps/batches required to compute training, validation and test metrics using the "evaluation_steps" setting.
+The value of the setting should be a dictionary associating fraction of steps with each data split part.
+
+Default value of the setting:
+```
+evaluation_steps:
+  training_set: 0.1
+  validation_set: 1.0
+  test_set: 0.5
+```
+
+That means, by default, to compute metrics, the toolkit will only use 10 % of training examples, all validation examples and half of all test examples (with real images).
+
+### Epochs
+"epochs" setting defines the number of epochs for the first phase (training the model on synthetic images)
+
+Default value of the setting:
+```
+epochs: 50
+```
