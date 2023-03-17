@@ -359,7 +359,18 @@ tuning_data_dir: tuning_data
 
 ### Confidence threshold
 
-Setting "confidence_threshold" defines a confidence threshold used in the second phase when the model is trained on images it labels by itself. It's value must be between 0 and 0.6
+Setting "confidence_threshold" defines a confidence threshold used in the second phase when the model is trained on images it labels by itself. It's value must be between 0 and 0.6.
+
+Default value of the setting:
 ```
 confidence_threshold: 0.4
+```
+
+### Tuning factory
+
+Setting "tuning_trainer_factory" defines which trainer class to use during the second phase. If the value is not "simple_trainer", self-training procedure will involve consistency regularization.
+
+Default value of the setting:
+```
+tuning_trainer_factory: simple_trainer
 ```
