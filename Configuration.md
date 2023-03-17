@@ -219,6 +219,16 @@ wer_conf: &wer_conf
 ```
 DecodeBatchTransform is a callable that converts tensor of predictions into a list of transcripts. The toolkit uses this callable to prepare predictions tensor before sending it to metrics function.
 
+The setting "close_loop_mode" specifies whether to run inference in close loop mode when calculating test metrics. It's value should be a dictionary that maps the name of the test metric to a boolean. When a given metric name associates with True, this metric will be computed in close loop mode. That means that decoder RNN will not have access to the right transcript. When a metric name associates with False, on each step decoder will be fed most likely token predicted by it on previous step.
+
+Here is the default configuration for the setting:
+```
+close_loop_mode:
+    test loss: False
+    test CER: True
+    #test WER: True
+```
+
 ## Additional settings
 
 ### Image height
@@ -278,10 +288,21 @@ Default value of the setting:
 training_set_size: 50000
 ```
 
-### validation_set_size
+### Validation set size
 
 Setting "validation_set_size" defines the number of synthetic examples to use to compute metrics. Validation examples generated for previous epoch will be reused in consecutive ones.
+
 Default value of the setting:
 ```
 validation_set_size: 2500
 ```
+
+### Batch size
+
+Setting "batch_size" controls the batch size used for training and validation.
+
+Default value of the setting:
+```
+batch_size: 32
+```
+
